@@ -17,7 +17,7 @@ let package = Package(
         .package(url: "https://github.com/MOKO-iOS-Base-Library/MKCustomUIModule.git", from: "2.1.17"),
         .package(url: "git@120.27.8.241:MokoTest/MKIoTDM_iOS.git", from: "0.1.9"),
         .package(url: "https://github.com/MOKO-iOS-Base-Library/MKFilterPagesModule.git", from: "0.0.22"),
-        .package(url: "https://github.com/MOKO-iOS-Base-Library/LoRaCommonModule.git", from: "0.1.71"),
+        .package(url: "https://github.com/MOKO-iOS-Base-Library/LoRaCommonModule.git", from: "0.1.72"),
     ],
     targets: [
         .target(
@@ -71,6 +71,8 @@ let package = Package(
                 .headerSearchPath("Classes/Functions/ONOFFSettingsPage/Model"),
                 .headerSearchPath("Classes/Functions/PositionPage/Controller"),
                 .headerSearchPath("Classes/Functions/PositionPage/Model"),
+                .headerSearchPath("Classes/Functions/FilterByRawDataPage/Controller"),
+                .headerSearchPath("Classes/Functions/FilterByRawDataPage/Model"),
                 .headerSearchPath("Classes/Functions/SOSSettingsPage/Controller"),
                 .headerSearchPath("Classes/Functions/SOSSettingsPage/Model"),
                 .headerSearchPath("Classes/Functions/ScanPage/Controller"),

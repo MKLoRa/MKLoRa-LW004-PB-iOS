@@ -405,11 +405,11 @@
 }
 
 - (NSArray<NSString *> *)posStrategyDataList {
-    return @[@"BLE",@"GPS",@"BLE+GPS"];
+    return @[@"BLE",@"GPS",@"BLE&GPS"];
 }
 
 - (NSArray<NSString *> *)posStrategyInTripDataList {
-    return @[@"BLE",@"GPS",@"BLE+GPS"];
+    return @[@"BLE",@"GPS",@"BLE&GPS"];
 }
 
 - (BOOL)hideStationary {

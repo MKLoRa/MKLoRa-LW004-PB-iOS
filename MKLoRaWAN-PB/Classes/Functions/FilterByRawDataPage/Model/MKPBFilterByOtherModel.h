@@ -13,7 +13,9 @@
 
 NS_ASSUME_NONNULL_BEGIN
 
-@interface MKPBFilterRawAdvDataModel : NSObject<mk_pb_BLEFilterRawDataProtocol>
+@interface MKPBFilterRawAdvDataModel : MKFilterRawAdvDataModel<mk_pb_BLEFilterRawDataProtocol>
+
+- (void)updateWithModel:(MKFilterRawAdvDataModel *)model;
 
 @property (nonatomic, copy)NSString *dataType;
 

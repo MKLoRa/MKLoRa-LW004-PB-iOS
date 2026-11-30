@@ -64,6 +64,10 @@
 }
 
 #pragma mark - MKLoRaLCGpsFixPageProtocol
+- (NSString *)timeoutRangeText {
+    return @"60 ~ 600";
+}
+
 - (NSString *)pdopRangeText {
     return @"25~100";
 }

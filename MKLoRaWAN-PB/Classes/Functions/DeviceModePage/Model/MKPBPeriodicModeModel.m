@@ -147,7 +147,7 @@
 }
 
 - (NSArray<NSString *> *)strategyDataList {
-    return @[@"BLE",@"GPS",@"BLE+GPS"];
+    return @[@"BLE",@"GPS",@"BLE&GPS"];
 }
 
 - (NSString *)intervalPlaceholder {

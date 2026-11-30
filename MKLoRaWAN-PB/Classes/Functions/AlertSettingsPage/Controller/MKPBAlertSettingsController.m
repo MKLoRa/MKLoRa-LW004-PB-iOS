@@ -232,7 +232,7 @@ mk_textSwitchCellDelegate>
     MKTextButtonCellModel *cellModel2 = [[MKTextButtonCellModel alloc] init];
     cellModel2.index = 1;
     cellModel2.msg = @"Positioning Strategy";
-    cellModel2.dataList = @[@"BLE",@"GPS",@"BLE+GPS"];
+    cellModel2.dataList = @[@"BLE",@"GPS",@"BLE&GPS"];
     cellModel2.dataListIndex = self.dataModel.strategy;
     [self.section0List addObject:cellModel2];
 }

@@ -17,6 +17,13 @@
 
 @implementation MKPBFilterRawAdvDataModel
 
+- (void)updateWithModel:(MKFilterRawAdvDataModel *)model {
+    self.dataType = model.dataType;
+    self.minIndex = model.minIndex;
+    self.maxIndex = model.maxIndex;
+    self.rawData = model.rawData;
+}
+
 - (BOOL)validParams {
     if (!ValidStr(self.dataType)) {
         //新需求，DataType为空等同于00，
@@ -178,9 +185,15 @@
     return success;
 }
 
-- (BOOL)configConditions:(NSArray <MKPBFilterRawAdvDataModel *>*)list {
+- (BOOL)configConditions:(NSArray <MKFilterRawAdvDataModel *>*)list {
     __block BOOL success = NO;
-    [MKPBInterface pb_configFilterByOtherConditions:(NSArray<mk_pb_BLEFilterRawDataProtocol> *)list sucBlock:^{
+    NSMutableArray *tempList = [NSMutableArray array];
+    for (MKFilterRawAdvDataModel *model in list) {
+        MKPBFilterRawAdvDataModel *tempModel = [[MKPBFilterRawAdvDataModel alloc] init];
+        [tempModel updateWithModel:model];
+        [tempList addObject:tempModel];
+    }
+    [MKPBInterface pb_configFilterByOtherConditions:(NSArray<mk_pb_BLEFilterRawDataProtocol> *)tempList sucBlock:^{
         success = YES;
         dispatch_semaphore_signal(self.semaphore);
     } failedBlock:^(NSError * _Nonnull error) {
